@@ -276,6 +276,9 @@ importers:
       '@skullmaster/oxlint-config':
         specifier: workspace:*
         version: link:../../configs/config-oxlint
+      '@skullmaster/styles':
+        specifier: workspace:*
+        version: link:../styles
       '@skullmaster/typescript-config':
         specifier: workspace:*
         version: link:../../configs/config-typescript
@@ -315,6 +318,9 @@ importers:
       '@skullmaster/oxlint-config':
         specifier: workspace:*
         version: link:../../configs/config-oxlint
+      '@skullmaster/styles':
+        specifier: workspace:*
+        version: link:../styles
       '@skullmaster/typescript-config':
         specifier: workspace:*
         version: link:../../configs/config-typescript
@@ -436,6 +442,8 @@ importers:
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
+
+  packages/styles: {}
 
 packages:
 

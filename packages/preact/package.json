@@ -37,6 +37,7 @@
     "@preact/preset-vite": "^2.10.6",
     "@skullmaster/exacarnate-client": "workspace:*",
     "@skullmaster/oxlint-config": "workspace:*",
+    "@skullmaster/styles": "workspace:*",
     "@skullmaster/typescript-config": "workspace:*",
     "@tsdown/css": "^0.22.3",
     "@types/node": "^25.6.2",

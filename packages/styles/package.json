@@ -1,0 +1,17 @@
+{
+  "name": "@skullmaster/styles",
+  "version": "0.0.1-rc.0",
+  "private": true,
+  "homepage": "https://www.ajth.in/skullmaster/",
+  "bugs": {
+    "url": "https://github.com/ajth-in/skullmaster/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ajth-in/skullmaster.git"
+  },
+  "exports": {
+    "./style.css": "./src/styles.css"
+  }
+}

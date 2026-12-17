@@ -12,10 +12,14 @@
  */
 
 import "@skullmaster/react/style.css";
-import DefaultBone from "./skeletons/DefaultBone";
+import DefaultBone from "./DefaultBone";
 import { type ComponentProps, type HTMLAttributes, lazy } from "react";
 
-const registry = { default: lazy(() => import("./skeletons/DefaultBone")) } as const;
+const registry = {
+  default: lazy(() => import("./DefaultBone")),
+  Hero: lazy(() => import("./skeletons/Hero")),
+  UserProfileCard: lazy(() => import("./skeletons/UserProfileCard")),
+} as const;
 
 export type SkullTweaks = {
   /** Exclude this element and its entire subtree from skeleton generation. */

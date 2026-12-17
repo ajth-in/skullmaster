@@ -1,6 +1,6 @@
 ---
 title: CLI reference
-description: skullmaster serve and reset commands.
+description: skullmaster serve, generate, and reset commands.
 ---
 
 import { PackageManagers } from "@hideoo/starlight-plugins-docs-components";
@@ -20,7 +20,15 @@ On first run it prompts for:
 - **Output directory** (default: `src/skeletons`)
 - **Project type**: `react` or `react-ts`
 
-It creates `<outDir>/skeletons/DefaultBone.tsx` and serves at `http://localhost:8080`.
+It creates `<outDir>/DefaultBone.tsx`, adds the generated `<outDir>/skeletons/` directory to `.gitignore`, and serves at `http://localhost:8080`.
+
+## `skullmaster generate`
+
+Regenerate the skeletons directory from `cache.json`:
+
+<PackageManagers type="exec" pkg="skullmaster" args="generate" />
+
+This restores generated skeleton files if the skeletons directory was deleted or needs to be rebuilt from the cache.
 
 ## `skullmaster reset`
 

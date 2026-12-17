@@ -7,6 +7,7 @@ import generateTarget from "../generate-target";
 import { transformInput } from "../transform";
 import { toPascalCase } from "../utils/to-pascal-case";
 import { fnv1a } from "../utils/fnv1a";
+import fileExists from "../init/is-file-exists";
 import type { Config } from "../init/preferences";
 import { log, SkeletonPayloadInputSchema } from "../shared";
 
@@ -42,7 +43,8 @@ export async function serveCommand(config: Config, port: number) {
       const transformedHtml = transformInput(value.html);
       const hash = fnv1a(transformedHtml).toString();
       const cached = db.get(key);
-      const shouldSkip = cached && cached.hash === hash;
+      const filePath = `${config.getSkeletonPath()}/${componentName}.${config.getExt()}`;
+      const shouldSkip = cached && cached.hash === hash && (await fileExists(filePath));
 
       if (shouldSkip) {
         return;
@@ -50,7 +52,7 @@ export async function serveCommand(config: Config, port: number) {
 
       generateTarget({
         project,
-        filePath: `${config.getSkeletonPath()}/${componentName}.${config.getExt()}`,
+        filePath,
         componentName,
         body: transformedHtml,
       });
@@ -62,7 +64,7 @@ export async function serveCommand(config: Config, port: number) {
       });
     });
     await Promise.all(entries);
-    config.registry({ type: "add", components: db.getComponentNames() });
+    await config.registry({ type: "add", components: db.getComponentNames() });
     await project.save();
 
     return c.json({

@@ -4,6 +4,7 @@ import { generateInitialRegistry } from "./registry";
 import { getExtension } from "./registry/extension";
 import { generateRegistry, type RegistryOperation } from "./registry/operations";
 import { updateCacheRegistry, type CacheOperation } from "./cache-registry";
+import ensureGitignoreEntry from "./ensure-gitignore";
 import defaultBone from "./default-bone";
 import { log } from "../shared";
 import type { Preferences } from "./collect-preferences";
@@ -36,6 +37,7 @@ export class Config {
     } else {
       log.gray(`Skeletons directory exists: ${skeletonsDirectoryPath}`);
     }
+    await ensureGitignoreEntry(skeletonsDirectoryPath);
     const registryFilePath = this.getRegistryPath();
     if (forceReset || !(await fileExists(registryFilePath))) {
       await generateInitialRegistry(this.outDir, this.projectType);
@@ -72,7 +74,7 @@ export class Config {
     return `${this.outDir}/skeletons`;
   }
   getDefSkeletonPath() {
-    return `${this.getSkeletonPath()}/DefaultBone.${this.getExt()}`;
+    return `${this.outDir}/DefaultBone.${this.getExt()}`;
   }
   getExt() {
     return getExtension(this.projectType);

@@ -1,6 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import z from "zod";
 import fileExists from "./is-file-exists";
+import { compressHtml } from "../cache/html-codec";
 import { fnv1a } from "../utils/fnv1a";
 import { SkeletonCacheEntrySchema } from "../shared";
 
@@ -24,9 +25,16 @@ export async function updateCacheRegistry(operation: CacheOperation, outDir: str
     );
   }
   switch (operation.type) {
-    case "replace":
-      await writeFile(cacheFilePath, JSON.stringify(operation.cacheEntry), "utf8");
+    case "replace": {
+      const compressedEntries = Object.fromEntries(
+        Object.entries(operation.cacheEntry).map(([key, entry]) => [
+          key,
+          { ...entry, html: compressHtml(entry.html) },
+        ]),
+      );
+      await writeFile(cacheFilePath, JSON.stringify(compressedEntries), "utf8");
       break;
+    }
     case "delete":
       delete cacheEntries[operation.componentName];
       await writeFile(cacheFilePath, JSON.stringify(cacheEntries), "utf8");
@@ -34,6 +42,7 @@ export async function updateCacheRegistry(operation: CacheOperation, outDir: str
     case "update":
       cacheEntries[operation.componentName] = {
         ...operation.payload,
+        html: compressHtml(operation.payload.html),
         hash: fnv1a(operation.payload.html).toString(),
       };
       await writeFile(cacheFilePath, JSON.stringify(cacheEntries), "utf8");

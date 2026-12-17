@@ -102,6 +102,12 @@ This package is under active development. APIs and generated output may change b
     }
     ```
 
+7.  ### Rebuild skeletons from cache
+
+    Generated skeletons are cached in `cache.json`, while the generated skeletons directory is ignored by git. If that directory is deleted or not present in a fresh checkout, restore all skeleton files without recapturing them in the browser:
+
+    <PackageManagers type="exec" pkg="skullmaster" args="generate" />
+
 </Steps>
 
 Next: learn how to [customize output](/guides/customization/) and [how generation works](/concepts/how-it-works/).

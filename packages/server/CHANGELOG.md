@@ -1,5 +1,12 @@
 # skullmaster
 
+## 0.4.0-rc.1
+
+### Minor Changes
+
+- 221012a: Compress cached skeleton HTML with Brotli + base64url and remove the derived `hash` field from `cache.json`.
+- 64372c3: Add the `skullmaster generate` command to rebuild skeletons from `cache.json`, move `DefaultBone` outside the generated skeletons directory, automatically add the generated skeletons directory to `.gitignore`, and fix cache persistence races.
+
 ## 0.3.1-rc.0
 
 ### Patch Changes

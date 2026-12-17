@@ -1,6 +1,7 @@
 packages:
   - "apps/*"
   - "packages/*"
+  - "configs/*"
   - "docs/*"
 allowBuilds:
   esbuild: false

@@ -123,6 +123,10 @@ importers:
         specifier: ^8.1.1
         version: 8.1.4(@types/node@24.13.3)(esbuild@0.27.7)(jiti@2.7.0)(yaml@2.9.0)
 
+  configs/config-oxlint: {}
+
+  configs/config-typescript: {}
+
   docs/documentation:
     dependencies:
       '@astrojs/starlight':
@@ -149,10 +153,10 @@ importers:
     devDependencies:
       '@skullmaster/oxlint-config':
         specifier: workspace:*
-        version: link:../../packages/config-oxlint
+        version: link:../../configs/config-oxlint
       '@skullmaster/typescript-config':
         specifier: workspace:*
-        version: link:../../packages/config-typescript
+        version: link:../../configs/config-typescript
       oxlint:
         specifier: ^1.0.0
         version: 1.73.0
@@ -191,15 +195,11 @@ importers:
         specifier: ^0.20.26
         version: 0.20.27(@types/node@25.9.5)(jiti@2.7.0)(rolldown@1.1.5)(yaml@2.9.0)
 
-  packages/config-oxlint: {}
-
-  packages/config-typescript: {}
-
   packages/exacarnate-client:
     devDependencies:
       '@skullmaster/typescript-config':
         specifier: workspace:*
-        version: link:../config-typescript
+        version: link:../../configs/config-typescript
       '@types/jsdom':
         specifier: ^28.0.3
         version: 28.0.3
@@ -239,10 +239,10 @@ importers:
     devDependencies:
       '@skullmaster/oxlint-config':
         specifier: workspace:*
-        version: link:../config-oxlint
+        version: link:../../configs/config-oxlint
       '@skullmaster/typescript-config':
         specifier: workspace:*
-        version: link:../config-typescript
+        version: link:../../configs/config-typescript
       '@typescript/native-preview':
         specifier: 7.0.0-dev.20260509.2
         version: 7.0.0-dev.20260509.2
@@ -275,10 +275,10 @@ importers:
         version: link:../exacarnate-client
       '@skullmaster/oxlint-config':
         specifier: workspace:*
-        version: link:../config-oxlint
+        version: link:../../configs/config-oxlint
       '@skullmaster/typescript-config':
         specifier: workspace:*
-        version: link:../config-typescript
+        version: link:../../configs/config-typescript
       '@tsdown/css':
         specifier: ^0.22.3
         version: 0.22.4(jiti@2.7.0)(postcss@8.5.29)(tsdown@0.22.4)(yaml@2.9.1)
@@ -314,10 +314,10 @@ importers:
         version: link:../exacarnate-client
       '@skullmaster/oxlint-config':
         specifier: workspace:*
-        version: link:../config-oxlint
+        version: link:../../configs/config-oxlint
       '@skullmaster/typescript-config':
         specifier: workspace:*
-        version: link:../config-typescript
+        version: link:../../configs/config-typescript
       '@tsdown/css':
         specifier: ^0.22.3
         version: 0.22.4(jiti@2.7.0)(postcss@8.5.29)(tsdown@0.22.4)(yaml@2.9.1)
@@ -414,10 +414,10 @@ importers:
         version: link:../excarnate
       '@skullmaster/oxlint-config':
         specifier: workspace:*
-        version: link:../config-oxlint
+        version: link:../../configs/config-oxlint
       '@skullmaster/typescript-config':
         specifier: workspace:*
-        version: link:../config-typescript
+        version: link:../../configs/config-typescript
       '@types/babel__generator':
         specifier: ^7.27.0
         version: 7.27.0

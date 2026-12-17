@@ -1,10 +1,17 @@
 # @skullmaster/browser
 
+## 0.1.1-rc.0
+
+### Patch Changes
+
+- 2c56f29: enter rc for version 1
+
 ## 0.1.0
 
 ### Minor Changes
 
 - e2e497e: - This release introduces new APIs for fine tuning generated skeletons, improves the generated output, and adds several quality of life improvements for the development workflow.
+
   - Added `markAsSkull` support to generated files, making it easier to annotate elements for skeleton generation.
 
   - Added `tweakForSkull` support to generated files, allowing generated skeleton output to be customized programmatically.
@@ -32,6 +39,7 @@
 ### Minor Changes
 
 - e2e497e: - This release introduces new APIs for fine tuning generated skeletons, improves the generated output, and adds several quality of life improvements for the development workflow.
+
   - Added `markAsSkull` support to generated files, making it easier to annotate elements for skeleton generation.
 
   - Added `tweakForSkull` support to generated files, allowing generated skeleton output to be customized programmatically.

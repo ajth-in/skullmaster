@@ -13,9 +13,12 @@
     "@skullmaster/excarnate": "0.3.0",
     "@skullmaster/preact": "0.1.0",
     "@skullmaster/react": "0.3.0",
-    "skullmaster": "0.3.0"
+    "skullmaster": "0.3.0",
+    "@skullmaster/styles": "0.0.1-rc.0"
   },
   "changesets": [
-    "fresh-glasses-tan"
+    "calm-bones-compress",
+    "fresh-glasses-tan",
+    "tidy-skeletons-generate"
   ]
 }

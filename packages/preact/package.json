@@ -1,6 +1,6 @@
 {
   "name": "@skullmaster/preact",
-  "version": "0.1.0",
+  "version": "0.1.1-rc.0",
   "description": "Skullmaster overlay and tooling for Preact.",
   "homepage": "https://www.ajth.in/skullmaster/",
   "bugs": {

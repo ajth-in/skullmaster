@@ -1,5 +1,11 @@
 # @skullmaster/exacarnate-client
 
+## 0.3.1-rc.0
+
+### Patch Changes
+
+- 2c56f29: enter rc for version 1
+
 ## 0.3.0
 
 ### Minor Changes
@@ -17,6 +23,7 @@
 ### Minor Changes
 
 - 1db051e: Minor Changes
+
   - Skeleton elements are now scored on visual significance and tagged with `data-visual-significance`; elements with no visual presence are flagged with `data-depth="-1"`.
   - Elements rendered with square corners (zero border radius) are now flagged so the skeleton layer can round them.
 
@@ -25,6 +32,7 @@
   - Added the `--skeleton-border-radius` CSS variable.
 
 - e2e497e: - This release introduces new APIs for fine tuning generated skeletons, improves the generated output, and adds several quality of life improvements for the development workflow.
+
   - Added `markAsSkull` support to generated files, making it easier to annotate elements for skeleton generation.
 
   - Added `tweakForSkull` support to generated files, allowing generated skeleton output to be customized programmatically.
@@ -56,6 +64,7 @@
 ### Minor Changes
 
 - 1db051e: Minor Changes
+
   - Skeleton elements are now scored on visual significance and tagged with `data-visual-significance`; elements with no visual presence are flagged with `data-depth="-1"`.
   - Elements rendered with square corners (zero border radius) are now flagged so the skeleton layer can round them.
 
@@ -74,6 +83,7 @@
 ### Minor Changes
 
 - e2e497e: - This release introduces new APIs for fine tuning generated skeletons, improves the generated output, and adds several quality of life improvements for the development workflow.
+
   - Added `markAsSkull` support to generated files, making it easier to annotate elements for skeleton generation.
 
   - Added `tweakForSkull` support to generated files, allowing generated skeleton output to be customized programmatically.

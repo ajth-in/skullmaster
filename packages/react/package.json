@@ -1,6 +1,6 @@
 {
   "name": "@skullmaster/react",
-  "version": "0.3.0",
+  "version": "0.3.1-rc.0",
   "description": "Skullmaster overlay and tooling for React.",
   "homepage": "https://www.ajth.in/skullmaster/",
   "bugs": {

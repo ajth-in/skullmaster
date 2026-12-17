@@ -1,5 +1,14 @@
 # skullmaster-react-vite-example
 
+## 0.0.6-rc.0
+
+### Patch Changes
+
+- 2c56f29: enter rc for version 1
+- Updated dependencies [2c56f29]
+  - @skullmaster/react@0.3.1-rc.0
+  - skullmaster@0.3.1-rc.0
+
 ## 0.0.5
 
 ### Patch Changes

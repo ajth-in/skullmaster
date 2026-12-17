@@ -15,5 +15,7 @@
     "@skullmaster/react": "0.3.0",
     "skullmaster": "0.3.0"
   },
-  "changesets": []
+  "changesets": [
+    "fresh-glasses-tan"
+  ]
 }

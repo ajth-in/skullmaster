@@ -15,31 +15,7 @@ import "@skullmaster/react/style.css";
 import DefaultBone from "./skeletons/DefaultBone";
 import { type ComponentProps, type HTMLAttributes, lazy } from "react";
 
-const registry = {
-  default: lazy(() => import("./skeletons/DefaultBone")),
-  Hero: lazy(() => import("./skeletons/Hero")),
-  UserProfileCard: lazy(() => import("./skeletons/UserProfileCard")),
-  UI: lazy(() => import("./skeletons/UI")),
-  MountainRange: lazy(() => import("./skeletons/MountainRange")),
-  DeepOcean: lazy(() => import("./skeletons/DeepOcean")),
-  CityLights: lazy(() => import("./skeletons/CityLights")),
-  ForestCanopy: lazy(() => import("./skeletons/ForestCanopy")),
-  DesertDunes: lazy(() => import("./skeletons/DesertDunes")),
-  NightSky: lazy(() => import("./skeletons/NightSky")),
-  Dashboard: lazy(() => import("./skeletons/Dashboard")),
-  Buttons: lazy(() => import("./skeletons/Buttons")),
-  AnchorLinks: lazy(() => import("./skeletons/AnchorLinks")),
-  TextInputs: lazy(() => import("./skeletons/TextInputs")),
-  ChoiceInputs: lazy(() => import("./skeletons/ChoiceInputs")),
-  RangeInput: lazy(() => import("./skeletons/RangeInput")),
-  FileColor: lazy(() => import("./skeletons/FileColor")),
-  SelectMenu: lazy(() => import("./skeletons/SelectMenu")),
-  Textarea: lazy(() => import("./skeletons/Textarea")),
-  DetailsSummary: lazy(() => import("./skeletons/DetailsSummary")),
-  Dialog: lazy(() => import("./skeletons/Dialog")),
-  ProgressMeter: lazy(() => import("./skeletons/ProgressMeter")),
-  FieldsetForm: lazy(() => import("./skeletons/FieldsetForm")),
-} as const;
+const registry = { default: lazy(() => import("./skeletons/DefaultBone")) } as const;
 
 export type SkullTweaks = {
   /** Exclude this element and its entire subtree from skeleton generation. */

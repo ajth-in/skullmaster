@@ -18,7 +18,7 @@ import { type ComponentProps, type HTMLAttributes, lazy } from "react";
 const registry = {
   default: lazy(() => import("./DefaultBone")),
   Hero: lazy(() => import("./skeletons/Hero")),
-  UserProfileCard: lazy(() => import("./skeletons/UserProfileCard")),
+  DeepOcean: lazy(() => import("./skeletons/DeepOcean")),
 } as const;
 
 export type SkullTweaks = {

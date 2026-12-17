@@ -13,7 +13,6 @@ export const SkeletonCacheEntrySchema = z.record(
   z.object({
     component: z.string(),
     html: z.string(),
-    hash: z.string(),
   }),
 );
 

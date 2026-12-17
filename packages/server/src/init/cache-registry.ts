@@ -2,7 +2,6 @@ import { readFile, writeFile } from "node:fs/promises";
 import z from "zod";
 import fileExists from "./is-file-exists";
 import { compressHtml } from "../cache/html-codec";
-import { fnv1a } from "../utils/fnv1a";
 import { SkeletonCacheEntrySchema } from "../shared";
 
 export type CacheOperation =
@@ -43,7 +42,6 @@ export async function updateCacheRegistry(operation: CacheOperation, outDir: str
       cacheEntries[operation.componentName] = {
         ...operation.payload,
         html: compressHtml(operation.payload.html),
-        hash: fnv1a(operation.payload.html).toString(),
       };
       await writeFile(cacheFilePath, JSON.stringify(cacheEntries), "utf8");
   }

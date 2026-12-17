@@ -6,7 +6,6 @@ import { SkeletonCacheDB } from "../cache";
 import generateTarget from "../generate-target";
 import { transformInput } from "../transform";
 import { toPascalCase } from "../utils/to-pascal-case";
-import { fnv1a } from "../utils/fnv1a";
 import fileExists from "../init/is-file-exists";
 import type { Config } from "../init/preferences";
 import { log, SkeletonPayloadInputSchema } from "../shared";
@@ -41,10 +40,9 @@ export async function serveCommand(config: Config, port: number) {
     const entries = Object.entries(result).map(async ([key, value]) => {
       const componentName = toPascalCase(value.component);
       const transformedHtml = transformInput(value.html);
-      const hash = fnv1a(transformedHtml).toString();
       const cached = db.get(key);
       const filePath = `${config.getSkeletonPath()}/${componentName}.${config.getExt()}`;
-      const shouldSkip = cached && cached.hash === hash && (await fileExists(filePath));
+      const shouldSkip = cached && cached.html === transformedHtml && (await fileExists(filePath));
 
       if (shouldSkip) {
         return;
@@ -60,7 +58,6 @@ export async function serveCommand(config: Config, port: number) {
       await db.set(key, {
         component: value.component,
         html: transformedHtml,
-        hash,
       });
     });
     await Promise.all(entries);

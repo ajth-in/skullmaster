@@ -5,8 +5,10 @@ import { processSvg } from "./rules/process-svg";
 import { removeReduntantNode } from "./rules/remove-node";
 import { addRootSkeletonsAttrs } from "./rules/root-skeleton-attrs";
 import { skipNode } from "./rules/skip-node";
+import { transformIframe } from "./rules/transform-iframe";
 import { transformImg } from "./rules/transform-img";
 import { transformInteractiveElements } from "./rules/transform-interactive";
+import { transformMedia } from "./rules/transform-media";
 import { transformText } from "./rules/transform-text";
 import type { JsxChild, TransformContext } from "./types";
 const executor = buildExecutor([
@@ -14,8 +16,10 @@ const executor = buildExecutor([
   transformText,
   removeReduntantNode,
   populateAttrs,
+  transformIframe,
   processSvg,
   transformImg,
+  transformMedia,
   transformInteractiveElements,
   addRootSkeletonsAttrs,
 ]);

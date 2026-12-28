@@ -1,4 +1,3 @@
-import { TargetElementMismatchError } from "../exceptions/target-mismatch";
 import { atDepth } from "../matchers";
 import type { Rule } from "../types";
 import { createJsxStringAttribute, findJsxAttribute, findStringJsxAttribute } from "../helpers/jsx";
@@ -10,11 +9,6 @@ export const addRootSkeletonsAttrs: Rule = {
   transform: (ctx) => {
     const element = ctx.element as Element;
     const tagName = element.tagName.toLowerCase();
-
-    if (ctx.target?.element && ctx.target.element !== tagName) {
-      throw new TargetElementMismatchError(tagName, ctx.target.element);
-    }
-
     const existingTarget = ctx.target ?? { element: tagName, attributes: [] };
     const existingAttrs = existingTarget.attributes ?? [];
 
@@ -47,7 +41,7 @@ export const addRootSkeletonsAttrs: Rule = {
 
     return {
       ...ctx,
-      target: { ...existingTarget, element: tagName, attributes },
+      target: { ...existingTarget, attributes },
     };
   },
 };

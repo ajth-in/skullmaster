@@ -1,6 +1,6 @@
 {
   "name": "skullmaster-preact-ts-vite-example",
-  "version": "0.0.2-rc.2",
+  "version": "0.0.2-rc.3",
   "private": true,
   "type": "module",
   "scripts": {

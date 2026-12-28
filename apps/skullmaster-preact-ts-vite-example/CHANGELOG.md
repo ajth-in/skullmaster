@@ -1,5 +1,15 @@
 # skullmaster-preact-ts-vite-example
 
+## 0.0.2-rc.3
+
+### Patch Changes
+
+- Updated dependencies [f37e125]
+- Updated dependencies [e9381c8]
+- Updated dependencies [541a098]
+  - skullmaster@0.4.0-rc.3
+  - @skullmaster/preact@0.1.1-rc.1
+
 ## 0.0.2-rc.2
 
 ### Patch Changes

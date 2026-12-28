@@ -1,5 +1,12 @@
 # skullmaster
 
+## 0.4.0-rc.3
+
+### Patch Changes
+
+- f37e125: Preserve iframes, picture elements, video, and audio in generated skeletons instead of dropping them. Iframes become inert placeholders, picture keeps its wrapper with a skeletonized inner image, and media elements stay in place without loading their source media.
+- e9381c8: Fix the skeleton generation response to return `{ success: true }` and use the named `@babel/generator` export for reliable JSX generation.
+
 ## 0.4.0-rc.2
 
 ### Patch Changes

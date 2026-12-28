@@ -1,5 +1,15 @@
 # skullmaster-nextjs-example
 
+## 0.0.4-rc.3
+
+### Patch Changes
+
+- Updated dependencies [f37e125]
+- Updated dependencies [e9381c8]
+- Updated dependencies [541a098]
+  - skullmaster@0.4.0-rc.3
+  - @skullmaster/react@0.3.1-rc.1
+
 ## 0.0.4-rc.2
 
 ### Patch Changes

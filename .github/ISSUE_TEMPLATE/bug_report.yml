@@ -1,0 +1,76 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please search existing issues first to avoid duplicates.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+      placeholder: When I generate a skeleton for ..., the output is ...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps or a reproduction link. Links to a minimal repo or CodeSandbox are very helpful.
+      placeholder: |
+        1. Install skullmaster@beta and @skullmaster/react@beta
+        2. Mark a component with markAsSkull(...)
+        3. Run `npx skullmaster serve`
+        4. Click the component
+        5. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      description: Paste any terminal output, browser console errors, or screenshots.
+      render: shell
+    validations:
+      required: false
+  - type: input
+    id: skullmaster-version
+    attributes:
+      label: Skullmaster version
+      placeholder: e.g. 0.1.0-beta.1
+    validations:
+      required: true
+  - type: input
+    id: framework
+    attributes:
+      label: Framework / package
+      placeholder: e.g. @skullmaster/react, @skullmaster/preact, Next.js, Vite
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node.js version, package manager, and browser.
+      placeholder: e.g. macOS 15, Node 24, pnpm 11, Chrome 138
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this has not been reported yet.
+          required: true
+        - label: I can reproduce this with the latest beta release.
+          required: false

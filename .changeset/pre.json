@@ -18,6 +18,7 @@
   },
   "changesets": [
     "calm-bones-compress",
+    "fix-excarnate-bundling",
     "fresh-glasses-tan",
     "tidy-skeletons-generate"
   ]

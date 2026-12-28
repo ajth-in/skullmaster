@@ -106,7 +106,10 @@ const hasDirectText = (element: HTMLElement) =>
   );
 
 const hasMeaningfulContent = (element: HTMLElement) =>
-  hasDirectText(element) || element.matches(MEANINGFUL_SELECTOR);
+  hasDirectText(element) ||
+  element.matches(MEANINGFUL_SELECTOR) ||
+  element.querySelector(MEANINGFUL_SELECTOR) !== null;
+
 const getContentSignificance = (element: HTMLElement): number =>
   hasMeaningfulContent(element) ? CONTENT_WEIGHT : 0;
 

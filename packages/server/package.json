@@ -28,7 +28,7 @@
     "build": "tsdown",
     "dev": "tsdown --watch",
     "lint": "oxlint -D correctness -W suspicious -W perf --config oxlint.json src",
-    "prepublishOnly": "pnpm run build"
+    "prepublishOnly": "pnpm --filter @skullmaster/excarnate build && pnpm run build"
   },
   "dependencies": {
     "@babel/generator": "^7.29.7",

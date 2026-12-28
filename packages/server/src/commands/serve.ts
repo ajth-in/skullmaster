@@ -10,7 +10,7 @@ import fileExists from "../init/is-file-exists";
 import type { Config } from "../init/preferences";
 import { log, SkeletonPayloadInputSchema } from "../shared";
 
-export async function serveCommand(config: Config, port: number) {
+export function createApp(config: Config, db: SkeletonCacheDB) {
   const app = new Hono();
 
   app.use(
@@ -21,8 +21,6 @@ export async function serveCommand(config: Config, port: number) {
       allowHeaders: ["Content-Type", "Authorization"],
     }),
   );
-
-  const db = await SkeletonCacheDB.create(config);
 
   app.get("/health", (c) => {
     return c.json({
@@ -65,9 +63,16 @@ export async function serveCommand(config: Config, port: number) {
     await project.save();
 
     return c.json({
-      sucess: true,
+      success: true,
     });
   });
+
+  return app;
+}
+
+export async function serveCommand(config: Config, port: number) {
+  const db = await SkeletonCacheDB.create(config);
+  const app = createApp(config, db);
 
   serve(
     {

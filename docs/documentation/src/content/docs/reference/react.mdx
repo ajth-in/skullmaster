@@ -23,18 +23,22 @@ Dev-only helper: enables the skull icon, hover highlighting of `data-skullmaster
 
 ## `markAsSkull(name, tweaks?)`
 
-Registers an element for skeleton generation. The `name` becomes the skeleton file name (`<outDir>/skeletons/<name>.tsx`).
+Registers an element for skeleton generation. The `name` becomes the skeleton file name (`<outDir>/skeletons/<name>.tsx`). Import it from the generated registry (`<outDir>/registry.tsx`), not from `@skullmaster/react`:
 
 ```tsx
+import { markAsSkull } from "../skeletons/registry";
+
 <article {...markAsSkull("UserCard")}>...</article>
 <section {...markAsSkull("Hero", { isTransparent: true })}>...</section>
 ```
 
 ## `tweakForSkull(tweaks?)`
 
-Applies tweaks to a child element without registering a new name:
+Applies tweaks to a child element without registering a new name. Import it from the generated registry, not from `@skullmaster/react`:
 
 ```tsx
+import { tweakForSkull } from "../skeletons/registry";
+
 <fieldset {...tweakForSkull({ hideSubTree: true })}>...</fieldset>
 ```
 
@@ -49,12 +53,12 @@ type SkullTweaks = {
 
 ## Generated registry
 
-`<outDir>/registry.tsx` exports `Skeleton`:
+`<outDir>/registry.tsx` exports `Skeleton` as its default export, plus the `markAsSkull` and `tweakForSkull` helpers and the `SkullTweaks` / `WithDataSkull` types:
 
 ```tsx
-import { Skeleton } from "./skeletons/registry";
+import Skeleton, { markAsSkull, tweakForSkull } from "../skeletons/registry";
 
 <Skeleton name="ProfileCard" />;
 ```
 
-Renders `DefaultBone` until the named skeleton exists.
+Adjust the relative path to match your output directory (`src/skeletons` by default). Renders `DefaultBone` until the named skeleton exists.

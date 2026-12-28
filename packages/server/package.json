@@ -28,6 +28,7 @@
     "build": "tsdown",
     "dev": "tsdown --watch",
     "lint": "oxlint -D correctness -W suspicious -W perf --config oxlint.json src",
+    "test": "vitest",
     "prepublishOnly": "pnpm --filter @skullmaster/excarnate build && pnpm run build"
   },
   "dependencies": {
@@ -56,6 +57,7 @@
     "@types/node": "^25.9.1",
     "oxlint": "^1.0.0",
     "tsdown": "^0.22.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.10"
   }
 }

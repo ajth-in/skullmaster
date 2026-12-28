@@ -29,7 +29,13 @@ Add it to the root of anything that should not be generated at all. Skullmaster 
 
 ## Type-safe helpers
 
-The same corrections, without touching markup by hand:
+The same corrections, without touching markup by hand. Import both helpers from your generated registry (`<outDir>/registry.tsx`), not from `@skullmaster/react` or `@skullmaster/preact`:
+
+```tsx
+import { markAsSkull, tweakForSkull } from "../skeletons/registry";
+```
+
+Adjust the relative path to match your output directory (`src/skeletons` by default).
 
 ### `markAsSkull(name, tweaks?)`
 

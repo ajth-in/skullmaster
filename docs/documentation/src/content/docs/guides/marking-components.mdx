@@ -8,10 +8,12 @@ description: Register components for skeleton generation with markAsSkull and tw
 Registers an element for skeleton generation. Spread the returned props onto the element:
 
 ```jsx
-import { markAsSkull } from "@skullmaster/react";
+import { markAsSkull } from "../skeletons/registry";
 
 <div {...markAsSkull("ProfileCard")}>...</div>;
 ```
+
+`markAsSkull` and `tweakForSkull` are exported from your generated registry (`<outDir>/registry.tsx`), not from `@skullmaster/react` or `@skullmaster/preact`. Adjust the relative path to match your output directory (`src/skeletons` by default).
 
 The `name` argument becomes the skeleton name. It also accepts tweaks for the top-level element:
 
@@ -24,7 +26,7 @@ The `name` argument becomes the skeleton name. It also accepts tweaks for the to
 Fine-tune an element without registering it as a named component:
 
 ```jsx
-import { tweakForSkull } from "@skullmaster/react";
+import { tweakForSkull } from "../skeletons/registry";
 
 <fieldset {...tweakForSkull({ hideSubTree: true })}>...</fieldset>;
 ```

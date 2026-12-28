@@ -34,13 +34,15 @@ http://localhost:8080
 
 ### 3. Mark a component
 
-Register any element you want to generate a skeleton for using the `markAsSkull` helper from `@skullmaster/react` (or `@skullmaster/preact`). Spread the returned props onto the element:
+Register any element you want to generate a skeleton for using the `markAsSkull` helper from your generated registry (`<outDir>/registry.tsx`). Spread the returned props onto the element:
 
 ```jsx
-import { markAsSkull } from "@skullmaster/react";
+import { markAsSkull } from "../skeletons/registry";
 
 <div {...markAsSkull("ProfileCard")}>...</div>;
 ```
+
+The path depends on the output directory you chose during setup (`src/skeletons` by default). The same helper is exported for both React and Preact projects.
 
 The `name` argument becomes the skeleton name. See [Marking components](https://skullmaster.ajth.in/guides/marking-components/) for the full API including `tweakForSkull`.
 

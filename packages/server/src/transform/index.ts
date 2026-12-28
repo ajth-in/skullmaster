@@ -1,9 +1,5 @@
 import { JSDOM } from "jsdom";
-import pkg from "@babel/generator";
-
-// @ts-ignore
-const generate = pkg.default;
-
+import { generate } from "@babel/generator";
 import htmlNodeToJsx from "@skullmaster/excarnate";
 
 export function transformInput(html: string) {

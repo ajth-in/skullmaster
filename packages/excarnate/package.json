@@ -11,6 +11,9 @@
     "type": "git",
     "url": "git+https://github.com/ajth-in/skullmaster.git"
   },
+  "files": [
+    "dist"
+  ],
   "type": "module",
   "exports": {
     ".": "./dist/index.mjs",

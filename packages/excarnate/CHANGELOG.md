@@ -1,5 +1,11 @@
 # @skullmaster/excarnate
 
+## 0.3.1-rc.2
+
+### Patch Changes
+
+- f37e125: Preserve iframes, picture elements, video, and audio in generated skeletons instead of dropping them. Iframes become inert placeholders, picture keeps its wrapper with a skeletonized inner image, and media elements stay in place without loading their source media.
+
 ## 0.3.1-rc.1
 
 ### Patch Changes

@@ -19,7 +19,10 @@
   "changesets": [
     "calm-bones-compress",
     "fix-excarnate-bundling",
+    "fix-iframe-picture-media",
     "fresh-glasses-tan",
-    "tidy-skeletons-generate"
+    "quiet-bones-success",
+    "tidy-skeletons-generate",
+    "tidy-tests-ci"
   ]
 }

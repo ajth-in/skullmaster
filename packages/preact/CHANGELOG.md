@@ -1,5 +1,11 @@
 # @skullmaster/preact
 
+## 0.1.1-rc.1
+
+### Patch Changes
+
+- 541a098: Fix visual significance detection for elements containing images or other meaningful descendants, and run workspace tests in CI.
+
 ## 0.1.1-rc.0
 
 ### Patch Changes

@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Lint & Typecheck
+    name: Lint, Typecheck & Test
     runs-on: ubuntu-24.04
 
     steps:
@@ -43,6 +43,12 @@ jobs:
 
       - name: Typecheck
         run: pnpm typecheck
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter @skullmaster/react exec playwright install --with-deps chromium
+
+      - name: Test
+        run: pnpm test
 
   release:
     name: Release

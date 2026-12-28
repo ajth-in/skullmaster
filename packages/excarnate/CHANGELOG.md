@@ -1,5 +1,11 @@
 # @skullmaster/excarnate
 
+## 0.3.1-rc.1
+
+### Patch Changes
+
+- 7b21e78: Fix `skullmaster` failing with `Cannot find package '@skullmaster/excarnate'` by building `@skullmaster/excarnate` before bundling it into the server publish, and include the built `dist` output in the published `@skullmaster/excarnate` package.
+
 ## 0.3.1-rc.0
 
 ### Patch Changes
